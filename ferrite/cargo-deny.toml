@@ -1,0 +1,44 @@
+# Ferrite — cấu hình cargo-deny (CI giả lập, chạy: build.sh hoặc cargo deny -c cargo-deny.toml check)
+# Nguyên tắc bất di bất dịch #1 (PLAN.md): 100% Rust — không crate nào kéo mã C.
+
+[graph]
+all-features = true
+
+# Cấm các crate là wrapper/binding của thư viện C phổ biến — thay bằng giải pháp thuần Rust:
+# openssl-sys -> rustls; curl-sys -> hyper; libz-sys -> miniz_oxide/flate2 (rust backend);
+# freetype/fontconfig-sys -> swash; x11-dl -> winit (backend thuần/wlroots).
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+deny = [
+    { name = "openssl-sys" },
+    { name = "curl-sys" },
+    { name = "libz-sys" },
+    { name = "freetype-sys" },
+    { name = "fontconfig-sys" },
+    { name = "servo-fontconfig-sys" },
+    { name = "x11-dl" },
+]
+
+[licenses]
+version = "2"
+# MPL-2.0/CDLA-Permissive: weak-copyleft cấp tệp, chấp nhận được cho dự án trình duyệt.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+    "MPL-2.0",
+    "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.93
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

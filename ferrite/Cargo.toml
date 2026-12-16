@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ferrite-app",
+    "crates/ferrite-dom",
+    "crates/ferrite-html",
+    "crates/ferrite-css",
+    "crates/ferrite-layout",
+    "crates/ferrite-flow",
+    "crates/ferrite-text",
+    "crates/ferrite-js",
+    "crates/ferrite-net",
+    "crates/ferrite-storage",
+    "crates/ferrite-gpu",
+    "crates/ferrite-ipc",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
